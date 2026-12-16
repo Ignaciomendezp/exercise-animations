@@ -4,7 +4,13 @@ Check whether [Body Animations](https://bodyanimations.imep.dev/for/fitness-apps
 
 **[Try the exercise previews](https://bodyanimations.imep.dev/for/fitness-apps/?utm_source=github&utm_medium=referral) · [Browse the catalog](https://bodyanimations.imep.dev/?utm_source=github&utm_medium=referral#catalog) · [See pricing and license terms](https://bodyanimations.imep.dev/license/?utm_source=github&utm_medium=referral)**
 
-This repository contains a local explorer, a command-line coverage checker and integration examples. The full-size animation files are a separate commercial download. You can run both tools without an account or license key.
+## Try 10 free exercise animations
+
+[Download the sample ZIP](https://bodyanimations.imep.dev/free-exercise-animations/?utm_source=github&utm_medium=referral&utm_campaign=free-sample&utm_content=readme) without an account or email. Extract it and open `index.html` offline. Try the 720 px transparent WebP and PNG files, MP4s, lighter 360 and 180 px files, JSON catalog and React example.
+
+The sample media is for private evaluation. Keep it out of public repositories and production builds. To publish animations in a product, use the [commercial library](https://bodyanimations.imep.dev/license/?utm_source=github&utm_medium=referral).
+
+This repository contains a local explorer, a command-line coverage checker and integration examples. You can run both tools without a license key.
 
 ## Run the explorer
 
