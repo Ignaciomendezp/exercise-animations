@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise explorer · Body Animations</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="container bar">
+      <a class="brand" href="https://bodyanimations.imep.dev/?utm_source=github&amp;utm_medium=referral">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+          <path d="M0 25 9 1h5L5 25zm8 0 9-24h5l-9 24zm8 0 7-18 3 7-4 11z"/>
+        </svg>
+        Body Animations
+      </a>
+      <a class="out" href="https://bodyanimations.imep.dev/for/fitness-apps/?utm_source=github&amp;utm_medium=referral">For fitness apps ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="heading">
+      <h1>Exercise explorer</h1>
+      <p>Preview a movement and copy the markup for your own files.</p>
+    </div>
+    <p id="loading" role="status">Loading the public catalog…</p>
+    <noscript>Enable JavaScript to browse the catalog, or run the command-line checker.</noscript>
+    <div id="explorer" hidden>
+      <section class="browser" aria-label="Find an exercise">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <input type="search" aria-label="Search by exercise, muscle or equipment" placeholder="Exercise, muscle or equipment" autocomplete="off">
+        </label>
+        <div class="types" role="group" aria-label="Exercise type">
+          <button data-type="" aria-pressed="true">All <span></span></button>
+          <button data-type="Mobility" aria-pressed="false">Mobility <span></span></button>
+          <button data-type="Strength" aria-pressed="false">Strength <span></span></button>
+        </div>
+        <div id="results" role="listbox" tabindex="0" aria-label="Matching exercises"></div>
+        <p id="count" role="status"></p>
+      </section>
+      <p id="empty" hidden>No matches. Try a different name, muscle or piece of equipment.</p>
+      <section id="details" aria-label="Selected exercise">
+        <div class="specimen">
+          <div class="visual">
+            <img id="preview" alt="" width="160" height="160">
+            <p id="missing" hidden>Preview unavailable</p>
+            <button id="motion" type="button">Show still</button>
+          </div>
+          <div class="info">
+            <p id="type"></p>
+            <h2 id="name"></h2>
+            <dl>
+              <div><dt>Muscles</dt><dd id="groups"></dd></div>
+              <div><dt>Equipment</dt><dd id="equipment"></dd></div>
+            </dl>
+            <a class="out" id="view">View exercise ↗</a>
+          </div>
+        </div>
+
+        <section class="code" aria-label="Integration code">
+          <div class="toolbar">
+            <div role="group" aria-label="Snippet format">
+              <button data-language="html" aria-pressed="true">HTML</button>
+              <button data-language="react" aria-pressed="false">React</button>
+            </div>
+            <button id="copy" aria-live="polite">Copy code</button>
+          </div>
+          <pre tabindex="0"><code id="snippet"></code></pre>
+        </section>
+        <p class="note">The code uses files from your <a href="https://bodyanimations.imep.dev/license/?utm_source=github&amp;utm_medium=referral">licensed download</a>. Small online previews are for evaluation only.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container">
+    <p>Muscles: <a href="https://github.com/robin38n/human-muscle-rig">human-muscle-rig</a> © 2026 Robin Neubauer (CC BY 4.0), adapted from BodyParts3D © The Database Center for Life Science (CC BY 4.0). Modified: baked onto our own body, animated and rendered.</p>
+  </footer>
+</body>
+</html>
