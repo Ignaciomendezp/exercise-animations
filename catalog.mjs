@@ -1,5 +1,5 @@
-const site = "https://bodyanimations.imep.dev";
-const media = "https://bodyanimations-media.imep.dev/p";
+const site = "https://bodyanimations.com";
+const media = "https://media.bodyanimations.com/p";
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const tags = (list) => Array.isArray(list) && list.every((item) => typeof item === "string");
 

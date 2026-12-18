@@ -15,7 +15,7 @@ const server = createServer(async (request, response) => {
   response.setHeader("Cache-Control", "no-store");
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "no-referrer");
-  response.setHeader("Content-Security-Policy", "default-src 'self'; img-src https://bodyanimations-media.imep.dev data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+  response.setHeader("Content-Security-Policy", "default-src 'self'; img-src https://media.bodyanimations.com data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
   const send = (status, body, type = "text/plain") => {
     response.writeHead(status, { "Content-Type": type + "; charset=utf-8" });
     response.end(body);

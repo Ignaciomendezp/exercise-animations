@@ -3,7 +3,7 @@ import test from "node:test";
 import { checkList, parseCatalog, previewUrl, search } from "../catalog.mjs";
 import { snippet } from "../embed.mjs";
 
-const media = "https://bodyanimations-media.imep.dev/p";
+const media = "https://media.bodyanimations.com/p";
 const hip = {
   id: "hip-90-90", name: "90/90 hip mobility", type: "Mobility", groups: ["Glutes"],
   muscles: ["Gluteus medius"], equipment: ["Bodyweight"], preview: "aabbcc", previewPx: 160,

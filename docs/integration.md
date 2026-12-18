@@ -1,6 +1,6 @@
 # Integrating Body Animations
 
-[Explorer setup](../README.md#run-the-explorer) · [Public catalog](https://bodyanimations.imep.dev/catalog.json) · [Commercial license](https://bodyanimations.imep.dev/license/?utm_source=github&utm_medium=referral)
+[Explorer setup](../README.md#run-the-explorer) · [Public catalog](https://bodyanimations.com/catalog.json) · [Commercial license](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral)
 
 ## Check coverage from a script
 
@@ -92,7 +92,7 @@ export function ExercisePreview({ exercise }) {
 
 ### Required attribution
 
-For each example above, include the [model credit](https://bodyanimations.imep.dev/license/?utm_source=github&utm_medium=referral#credit-title) alongside the exercise or on a credits screen. The explorer’s copy button includes it in the generated markup.
+For each example above, include the [model credit](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral#credit-title) alongside the exercise or on a credits screen. The explorer’s copy button includes it in the generated markup.
 
 > Muscles: human-muscle-rig © 2026 Robin Neubauer (CC BY 4.0), adapted from BodyParts3D © The Database Center for Life Science (CC BY 4.0). Modified: baked onto our own body, animated and rendered.
 
