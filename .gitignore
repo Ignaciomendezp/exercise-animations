@@ -18,3 +18,5 @@ licensed/
 downloads/
 
 !docs/explorer.png
+# Only the ten small loops shown in the README. Licensed files never go here.
+!media/*.webp

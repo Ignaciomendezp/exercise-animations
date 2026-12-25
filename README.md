@@ -1,8 +1,64 @@
-# 3D exercise animations for fitness apps
+# 3D exercise animations and open exercise dataset
 
-Check whether [Body Animations](https://bodyanimations.com/for/fitness-apps/?utm_source=github&utm_medium=referral) covers your workout list before you buy. Search strength and mobility exercises, preview the muscles each movement highlights, and generate HTML or React markup for your own app.
+An open list of strength and mobility exercises with the muscles worked and the equipment needed, plus tools to use it in a fitness app. Each exercise links to a 3D animation from [Body Animations](https://bodyanimations.com/?utm_source=github&utm_medium=referral) that shows the working muscles in red.
 
-**[Try the exercise previews](https://bodyanimations.com/for/fitness-apps/?utm_source=github&utm_medium=referral) · [Browse the catalog](https://bodyanimations.com/?utm_source=github&utm_medium=referral#catalog) · [See pricing and license terms](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral)**
+<!-- figures -->
+**1,059 exercises:** 669 strength and 390 mobility, across 43 types of equipment.
+<!-- /figures -->
+
+<table>
+<tr>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/barbell-heel-elevated-squat/?utm_source=github&amp;utm_medium=referral"><img src="media/barbell-heel-elevated-squat.webp" width="150" height="150" alt="Heel-elevated barbell full squat animation with glutes, adductors, quads in red"><br>Heel-elevated barbell full squat</a><br><sub>Glutes, Adductors, Quads</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/thoracic-open/?utm_source=github&amp;utm_medium=referral"><img src="media/thoracic-open.webp" width="150" height="150" alt="Thread the needle with reach animation with upper back in red"><br>Thread the needle with reach</a><br><sub>Upper back</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/cable-lat-pulldown/?utm_source=github&amp;utm_medium=referral"><img src="media/cable-lat-pulldown.webp" width="150" height="150" alt="Cable lat pulldown animation with biceps, upper back, lats in red"><br>Cable lat pulldown</a><br><sub>Biceps, Upper back, Lats</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/dumbbell-fly/?utm_source=github&amp;utm_medium=referral"><img src="media/dumbbell-fly.webp" width="150" height="150" alt="Dumbbell fly animation with shoulders, chest in red"><br>Dumbbell fly</a><br><sub>Shoulders, Chest</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/kettlebell-swing/?utm_source=github&amp;utm_medium=referral"><img src="media/kettlebell-swing.webp" width="150" height="150" alt="Kettlebell swing animation with lower back, glutes, hamstrings in red"><br>Kettlebell swing</a><br><sub>Lower back, Glutes, Hamstrings</sub></td>
+</tr>
+<tr>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/triangle-pose/?utm_source=github&amp;utm_medium=referral"><img src="media/triangle-pose.webp" width="150" height="150" alt="Triangle pose animation with obliques, adductors, hamstrings in red"><br>Triangle pose</a><br><sub>Obliques, Adductors, Hamstrings</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/sled-leg-press/?utm_source=github&amp;utm_medium=referral"><img src="media/sled-leg-press.webp" width="150" height="150" alt="45° leg press animation with glutes, quads in red"><br>45° leg press</a><br><sub>Glutes, Quads</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/shoulder-band/?utm_source=github&amp;utm_medium=referral"><img src="media/shoulder-band.webp" width="150" height="150" alt="Band pull-apart animation with shoulders, upper back in red"><br>Band pull-apart</a><br><sub>Shoulders, Upper back</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/cable-high-lateral-raise/?utm_source=github&amp;utm_medium=referral"><img src="media/cable-high-lateral-raise.webp" width="150" height="150" alt="High-cable lateral raise animation with upper back, shoulders in red"><br>High-cable lateral raise</a><br><sub>Upper back, Shoulders</sub></td>
+<td align="center" width="20%"><a href="https://bodyanimations.com/exercises/bicycle-crunch/?utm_source=github&amp;utm_medium=referral"><img src="media/bicycle-crunch.webp" width="150" height="150" alt="Bicycle crunch animation with abs, obliques in red"><br>Bicycle crunch</a><br><sub>Abs, Obliques</sub></td>
+</tr>
+</table>
+
+**[Browse all the animations](https://bodyanimations.com/?utm_source=github&utm_medium=referral#catalog) · [Download 10 free](https://bodyanimations.com/free-exercise-animations/?utm_source=github&utm_medium=referral&utm_campaign=free-sample&utm_content=readme) · [Get the dataset](data/) · [Pricing and license](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral)**
+
+## What’s free and what’s paid
+
+| | What you get | Terms |
+| --- | --- | --- |
+| **Exercise dataset** | Names, muscles, equipment and page links as [JSON](data/exercises.json) and [CSV](data/exercises.csv) | Free, including commercial use, with credit ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) |
+| **Code in this repository** | Explorer, coverage checker, HTML and React examples | Free ([MIT](LICENSE)) |
+| **10 sample animations** | Full-quality files to test privately | Free for [evaluation](https://bodyanimations.com/free-exercise-animations/?utm_source=github&utm_medium=referral&utm_campaign=free-sample&utm_content=table) |
+| **Whole animation library** | Transparent animated WebP, MP4 and PNG at 720 × 720 px, with lighter copies | $299 once, for commercial use, with a year of updates ([terms](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral)) |
+
+The loops above are [previews](media/) and aren’t covered by the free licenses.
+
+## Use the exercise dataset
+
+```js
+const url = "https://raw.githubusercontent.com/Ignaciomendezp/exercise-animations/main/data/exercises.json";
+const exercises = await (await fetch(url)).json();
+const chest = exercises.filter((e) => e.muscleGroups.includes("Chest") && e.equipment.includes("Dumbbells"));
+```
+
+Each row looks like this:
+
+```json
+{
+  "id": "dumbbell-fly",
+  "name": "Dumbbell fly",
+  "type": "Strength",
+  "muscleGroups": ["Shoulders", "Chest"],
+  "muscles": ["Anterior deltoid", "Pectoralis major, clavicular head", "Pectoralis major, sternal head", "Pectoralis major, abdominal head"],
+  "equipment": ["Dumbbells", "Bench"],
+  "url": "https://bodyanimations.com/exercises/dumbbell-fly/"
+}
+```
+
+For production, keep a copy in your project instead of requesting it from GitHub each time. The list is refreshed daily from the public catalog. See the [field descriptions](data/README.md).
 
 ## Try 10 free exercise animations
 
@@ -10,7 +66,7 @@ Check whether [Body Animations](https://bodyanimations.com/for/fitness-apps/?utm
 
 The sample media is for private evaluation. Keep it out of public repositories and production builds. To publish animations in a product, use the [commercial library](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral).
 
-This repository contains a local explorer, a command-line coverage checker and integration examples. You can run both tools without a license key.
+The local explorer and the coverage checker below run without a license key.
 
 ## Run the explorer
 
@@ -55,6 +111,16 @@ For scripts and coding agents, see [JSON output, matching rules and exit codes](
 The same exercise ID identifies each format. For example, `hip-90-90` maps to a transparent animated WebP, a still PNG and an MP4 video. The [integration guide](docs/integration.md) covers folder paths, HTML, React, reduced motion and attribution.
 
 Use the online previews for evaluation only. For a shipped product, use files from your licensed download and include the required model credit. Keep the ZIP, downloaded files and credentials out of public repositories. Read the [commercial license](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral) for usage, updates and restrictions.
+
+## Common questions
+
+**Is this an alternative to ExerciseDB or a GIF dataset?** It can be, if you want one consistent 3D body and files you host yourself. There is no media API and no monthly fee: you download the library once and serve it from your own app. If you need an API that delivers the media, this isn’t it.
+
+**Can I use the animations in a commercial app?** Yes, with the [$299 license](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral). It covers all your products, with no limit on users.
+
+**Can I get the 3D models?** No. The library contains rendered animations and stills, not rigged models or FBX and GLB files.
+
+**What if an exercise is missing?** Check the [roadmap](https://bodyanimations.com/roadmap/?utm_source=github&utm_medium=referral). License holders can also [request exercises](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral) during their year of updates.
 
 ## Model credit
 
