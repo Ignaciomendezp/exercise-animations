@@ -3,7 +3,7 @@
 An open list of strength and mobility exercises with the muscles worked and the equipment needed, plus tools to use it in a fitness app. Each exercise links to a 3D animation from [Body Animations](https://bodyanimations.com/?utm_source=github&utm_medium=referral) that shows the working muscles in red.
 
 <!-- figures -->
-**1,431 exercises:** 1,033 strength and 398 mobility, across 52 types of equipment.
+**1,530 exercises:** 1,127 strength and 403 mobility, across 53 types of equipment.
 <!-- /figures -->
 
 <table>
