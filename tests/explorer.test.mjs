@@ -6,7 +6,7 @@ import { snippet } from "../embed.mjs";
 const media = "https://media.bodyanimations.com/p";
 const hip = {
   id: "hip-90-90", name: "90/90 hip mobility", type: "Mobility", groups: ["Glutes"],
-  muscles: ["Gluteus medius"], equipment: ["Bodyweight"], preview: "aabbcc", previewPx: 160,
+  muscles: ["Gluteus medius"], equipment: ["Bodyweight"], showcase: "aabbcc",
 };
 const curl = {
   ...hip, id: "dumbbell-hammer-curl", name: "Dumbbell hammer curl", type: "Strength",
@@ -17,8 +17,8 @@ const items = [hip, alternate, curl];
 
 test("the catalog accepts new entries and revision changes", () => {
   assert.deepEqual(parseCatalog({ media, exercises: items }), items);
-  const [next] = parseCatalog({ media, exercises: [{ ...hip, preview: "bbccdd" }] });
-  assert.equal(previewUrl(next, true), media + "/hip-90-90/bbccdd/preview.jpg");
+  const [next] = parseCatalog({ media, exercises: [{ ...hip, showcase: "bbccdd" }] });
+  assert.equal(previewUrl(next, true), media + "/hip-90-90/bbccdd/still.jpg");
   assert.equal(previewUrl(next, false), media + "/hip-90-90/bbccdd/preview.webp");
 });
 
@@ -28,7 +28,7 @@ test("reject unknown origins, invalid IDs and malformed entries", () => {
     { media, exercises: [hip, hip] },
     { media, exercises: [] },
     { media, exercises: [{ ...hip, id: "../hip" }] },
-    { media, exercises: [{ ...hip, preview: "bad/revision" }] },
+    { media, exercises: [{ ...hip, showcase: "bad/revision" }] },
     { media, exercises: [{ ...hip, muscles: null }] },
   ]) assert.throws(() => parseCatalog(input));
 });
@@ -59,13 +59,13 @@ test("return ambiguous names for review and prefer an explicit ID", () => {
   assert.equal(report.rows[1].id, hip.id);
 });
 
-test("markup points to local files, escapes labels and includes motion preferences and attribution", () => {
+test("markup points to local files, escapes labels and includes motion preferences", () => {
   const html = snippet({ ...hip, name: 'A <movement> "example" & more' });
   assert.ok(html.includes("A &lt;movement&gt; &quot;example&quot; &amp; more"));
   assert.ok(html.includes('srcset="/720-png/hip-90-90.png"'));
   assert.ok(html.includes('src="/720-webp/hip-90-90.webp"'));
   assert.ok(html.includes("prefers-reduced-motion: reduce"));
-  assert.ok(html.includes("Robin Neubauer"));
+  assert.ok(!html.includes("Robin Neubauer"));
   assert.ok(!html.includes(media));
   assert.ok(snippet(hip, "react").includes("srcSet="));
   assert.throws(() => snippet({ ...hip, id: "../hip" }));

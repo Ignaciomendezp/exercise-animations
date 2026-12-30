@@ -90,15 +90,11 @@ export function ExercisePreview({ exercise }) {
 </video>
 ```
 
-### Required attribution
-
-For each example above, include the [model credit](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral#credit-title) alongside the exercise or on a credits screen. The explorer’s copy button includes it in the generated markup.
-
-> Muscles: human-muscle-rig © 2026 Robin Neubauer (CC BY 4.0), adapted from BodyParts3D © The Database Center for Life Science (CC BY 4.0). Modified: baked onto our own body, animated and rendered.
+You don’t have to credit anyone.
 
 ## Verify the integration
 
 1. Run `node --test` to check the matching logic and markup offline.
 2. Open an exercise in your product. Confirm its asset requests resolve to your own licensed files.
 3. Turn on reduced motion in your operating system and reload. The picture examples should show the still PNG.
-4. Verify the credit is visible and the exercise ID matches the movement you selected.
+4. Verify the exercise ID matches the movement you selected.

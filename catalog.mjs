@@ -19,20 +19,20 @@ export function parseCatalog(data) {
     throw new Error("Unexpected catalog format");
   }
   const ids = new Set();
-  return data.exercises.map(({ id, name, type, equipment, groups, muscles, preview, previewPx }) => {
+  return data.exercises.map(({ id, name, type, equipment, groups, muscles, showcase }) => {
     if (typeof id !== "string" || !idPattern.test(id) || ids.has(id) ||
         typeof name !== "string" || !name.trim() || !["Strength", "Mobility"].includes(type) ||
-        ![equipment, groups, muscles].every(tags) || typeof preview !== "string" ||
-        !/^[a-f0-9]+$/.test(preview) || !Number.isInteger(previewPx) || previewPx <= 0) {
+        ![equipment, groups, muscles].every(tags) || typeof showcase !== "string" ||
+        !/^[a-f0-9]+$/.test(showcase)) {
       throw new Error("Invalid or duplicate exercise in the public catalog");
     }
     ids.add(id);
-    return { id, name, type, equipment, groups, muscles, preview, previewPx };
+    return { id, name, type, equipment, groups, muscles, showcase };
   });
 }
 
 export function previewUrl(item, still) {
-  return `${media}/${item.id}/${item.preview}/preview.${still ? "jpg" : "webp"}`;
+  return `${media}/${item.id}/${item.showcase}/${still ? "still.jpg" : "preview.webp"}`;
 }
 
 export function exerciseUrl(id) {

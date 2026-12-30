@@ -3,7 +3,7 @@
 An open list of strength and mobility exercises with the muscles worked and the equipment needed, plus tools to use it in a fitness app. Each exercise links to a 3D animation from [Body Animations](https://bodyanimations.com/?utm_source=github&utm_medium=referral) that shows the working muscles in red.
 
 <!-- figures -->
-**1,530 exercises:** 1,127 strength and 403 mobility, across 53 types of equipment.
+**1,654 exercises:** 1,249 strength and 405 mobility, across 53 types of equipment.
 <!-- /figures -->
 
 <table>
@@ -108,9 +108,9 @@ For scripts and coding agents, see [JSON output, matching rules and exit codes](
 
 ## Integrate the files
 
-The same exercise ID identifies each format. For example, `hip-90-90` maps to a transparent animated WebP, a still PNG and an MP4 video. The [integration guide](docs/integration.md) covers folder paths, HTML, React, reduced motion and attribution.
+The same exercise ID identifies each format. For example, `hip-90-90` maps to a transparent animated WebP, a still PNG and an MP4 video. The [integration guide](docs/integration.md) covers folder paths, HTML, React and reduced motion.
 
-Use the online previews for evaluation only. For a shipped product, use files from your licensed download and include the required model credit. Keep the ZIP, downloaded files and credentials out of public repositories. Read the [commercial license](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral) for usage, updates and restrictions.
+Use the online previews for evaluation only. For a shipped product, use files from your licensed download. You don’t have to credit anyone. Keep the ZIP, downloaded files and credentials out of public repositories. Read the [commercial license](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral) for usage, updates and restrictions.
 
 ## Common questions
 
@@ -121,7 +121,3 @@ Use the online previews for evaluation only. For a shipped product, use files fr
 **Can I get the 3D models?** No. The library contains rendered animations and stills, not rigged models or FBX and GLB files.
 
 **What if an exercise is missing?** Check the [roadmap](https://bodyanimations.com/roadmap/?utm_source=github&utm_medium=referral). License holders can also [request exercises](https://bodyanimations.com/license/?utm_source=github&utm_medium=referral) during their year of updates.
-
-## Model credit
-
-Muscles: [human-muscle-rig](https://github.com/robin38n/human-muscle-rig) © 2026 Robin Neubauer ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), adapted from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) © The Database Center for Life Science (CC BY 4.0). Modified: baked onto our own body, animated and rendered.

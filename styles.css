@@ -117,8 +117,6 @@ pre {
 }
 code { font: inherit; }
 .note { font-size: 14px; color: var(--muted); }
-footer { padding-block: 42px 30px; color: var(--muted); font-size: 12px; }
-footer p { padding-top: 18px; border-top: 1px solid var(--line); }
 @media (max-width: 920px) {
   .specimen { grid-template-columns: 35% minmax(0, 1fr); padding-right: 16px; }
   dl div { display: block; }
